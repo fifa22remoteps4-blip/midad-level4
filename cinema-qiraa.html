@@ -696,6 +696,50 @@ function sfx(k) {
   if (k === 'win') [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, .2, i * .14));
 }
 
+const ASK = {"2": {"who": "👦", "name": "عَلِيٌّ الصَّغِيرُ", "q": "وَقَفْتُ أَمَامَ الْمَكْتَبَةِ طَوِيلًا… مَاذَا كُنْتُ أَتَمَنَّى؟", "o": ["أَنْ أَمْلِكَ ثَمَنَ الْكُتُبِ لِأَشْتَرِيَهَا وَأَقْرَأَهَا", "أَنْ أَشْتَرِيَ حَلْوَى", "أَنْ أَلْعَبَ بِالْكُرَةِ"], "why": "أَحْسَنْتَ! كَانَ قَلْبِي مُعَلَّقًا بِالْكُتُبِ."}, "4": {"who": "🧓", "name": "بَائِعُ الْكُتُبِ الْقَدِيمَةِ", "q": "أَيَّ كِتَابٍ اشْتَرَى مِنِّي عَلِيٌّ بِقِرْشِهِ؟", "o": ["كِتَابًا مُمَزَّقَ الْغِلَافِ أَوْ نَاقِصَ الصَّفَحَاتِ", "كِتَابًا جَدِيدًا لَامِعًا", "دَفْتَرًا لِلرَّسْمِ"], "why": "نَعَمْ! الْمُهِمُّ عِنْدَهُ مَا فِي الْكِتَابِ لَا غِلَافُهُ."}, "5": {"who": "👦", "name": "عَلِيٌّ", "q": "مَتَى أَنْهَيْتُ قِرَاءَةَ الْكِتَابِ؟", "o": ["فِي يَوْمِي نَفْسِهِ", "بَعْدَ شَهْرٍ", "لَمْ أَقْرَأْهُ"], "why": "صَحِيحٌ! قَرَأْتُهُ كُلَّهُ فِي يَوْمٍ وَاحِدٍ."}, "6": {"who": "🧓", "name": "بَائِعُ الْكُتُبِ", "q": "لِمَاذَا يَعُودُ إِلَيَّ عَلِيٌّ فِي الْيَوْمِ التَّالِي؟", "o": ["لِيَسْتَبْدِلَ الْكِتَابَ بِغَيْرِهِ؛ لِأَنَّهُ يَعْشَقُ الْقِرَاءَةَ", "لِيَسْتَرِدَّ قِرْشَهُ", "لِأَنَّهُ يَسْكُنُ عِنْدِي"], "why": "هَذَا هُوَ عِشْقُ الْقِرَاءَةِ! 📚"}};
+/* ================= 🎬 أنتَ المخرج: شخصيّات الفيلم تسألك =================
+   ASK = { رقم السطر: {who:'🧔', name:'…', q:'…', o:[صحيح, خطأ, خطأ], why:'…'} }  — تُطرح بعد انتهاء السطر. */
+let DIRON = true, ASKED = new Set(), ASKOK = 0, ASKN = 0, ASKFIRST = true;
+(function () { const st = document.createElement('style'); st.textContent =
+  '.dir .who{font-size:4.6rem;line-height:1;animation:dirb 1.2s ease-in-out infinite}@keyframes dirb{50%{transform:translateY(-8px)}}' +
+  '.dir .nm{font-weight:800;color:#ffd877;margin-top:4px}.dir .bub{background:#fff8e6;color:#3b2a14;border-radius:22px;padding:14px 18px;margin:10px auto 14px;font:700 1.5rem "Noto Naskh Arabic",serif;line-height:1.9;position:relative;max-width:720px}' +
+  '.dir .bub:before{content:"";position:absolute;top:-16px;right:50%;border:10px solid transparent;border-bottom:16px solid #fff8e6}' +
+  '.dir .tag{display:inline-block;background:#1d1230;border:2px solid #ffc94d;border-radius:999px;padding:2px 14px;font-weight:800;margin-bottom:8px}' +
+  '.dopt{display:block;width:100%;margin:8px 0;text-align:right;font:700 1.3rem "Noto Naskh Arabic",serif!important}.dopt.ok{background:#2e9e5b!important;color:#fff!important}.dopt.no{background:#a33!important;color:#fff!important;animation:dsh .35s}' +
+  '@keyframes dsh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}#dwhy{min-height:1.6em;font-weight:800;color:#7fe3a4;font-size:1.2rem;margin-top:6px}';
+  document.head.appendChild(st); })();
+const _endLine0 = endLine;
+endLine = function () {
+  const q = DIRON && ASK[G.i];
+  if (q && !ASKED.has(G.i)) {
+    G.lineT[G.i] = G.clock - G.lineStart; G.w = WL[G.i].length; renderSub(); hud();
+    ASKED.add(G.i); ASKN++; ASKFIRST = true; G.mode = 'ask'; sfx('clap');
+    const op = q.o.map((o, i) => [o, i]).sort(() => Math.random() - .5);
+    show(`<div class="dir"><div class="tag">🎬 تَوَقَّفَ التَّصْوِيرُ… سُؤَالٌ لِلْمُخْرِجِ</div><div class="who">${q.who}</div><div class="nm">${q.name}</div>
+      <div class="bub">يَا مُخْرِجَ الْفِيلْمِ، ${q.q}</div>
+      ${op.map(([o, i], k) => `<button class="cb dopt" data-k="${k + 1}" onclick="dirAns(this,${i === 0})"><b class="k">${k + 1}</b> ${o}</button>`).join('')}
+      <div id="dwhy"></div></div>`);
+    return;
+  }
+  _endLine0();
+};
+function dirAns(el, ok) {
+  if (el.classList.contains('ok')) return;
+  if (!ok) { el.classList.add('no'); sfx('no'); ASKFIRST = false; return; }
+  if (ASKFIRST) ASKOK++;
+  el.classList.add('ok'); sfx('ok');
+  document.querySelectorAll('.dopt').forEach(b => b.onclick = null);
+  const q = ASK[G.i];
+  $('dwhy').innerHTML = `${q.why || 'أَحْسَنْتَ!'}<div style="margin-top:10px"><button class="cb" data-k="enter" onclick="dirGo()">▶ أَكْمِلِ التَّصْوِيرَ (Enter)</button></div>`;
+}
+function dirGo() { hide(); _endLine0(); }
+const _startRace0 = startRace;
+startRace = function () { ASKED = new Set(); ASKOK = 0; ASKN = 0; _startRace0(); };
+const _results0 = results;
+results = function () { _results0(); if (ASKN) $('box').insertAdjacentHTML('afterbegin', `<p style="font-size:1.3rem;font-weight:800;color:#ffd877">🎬 أَسْئِلَةُ الْمُخْرِجِ: ${ASKOK} مِنْ ${ASKN} مِنَ الْمُحَاوَلَةِ الْأُولَى</p>`); };
+function toggleDir() { DIRON = !DIRON; const b = $('dirB'); if (b) { b.classList.toggle('on', DIRON); b.textContent = DIRON ? '🎬 أسئلة المخرج: تعمل' : '🎬 أسئلة المخرج: متوقّفة'; } sfx('tick'); }
+(function () { const p = $('tpad'); if (p) p.insertAdjacentHTML('afterbegin', '<button class="cb dark on" id="dirB" onclick="toggleDir()">🎬 أسئلة المخرج: تعمل</button>'); })();
+
 layout(); titleCard(); requestAnimationFrame(loop);
 </script>
 </body>
