@@ -75,7 +75,7 @@
   </div>
 
   <!-- ===== اختيار المسار ===== -->
-  <div class="card-royal p-6 mb-10 border-4 border-slate-100 slide-up-fade" style="animation-delay:.12s">
+  <div class="card-royal p-6 mb-10 border-4 border-slate-100 slide-up-fade" style="display:none;animation-delay:.12s">
     <p class="text-center font-black text-slate-500 mb-4 text-lg">اخْتَرْ مَسَارَك</p>
     <div class="flex gap-4 justify-center flex-wrap">
       <button data-track="main" class="track-btn"><b>📘 الْمَسَارُ الْأَسَاسِيّ</b><span>نُصُوصٌ أَصِيلَةٌ قَصِيرَة، مَعَ تَدْرِيبَاتٍ أَعْمَق</span></button>
@@ -89,8 +89,8 @@
     <div class="w-20 h-20 rounded-[1.75rem] bg-purple-50 flex items-center justify-center text-4xl shrink-0">📚</div>
     <div>
       <div class="text-xs font-black text-purple-600 mb-1">الْوَحْدَةُ الْأُولَى</div>
-      <h2 class="text-3xl md:text-4xl font-black text-slate-800">مُقْتَبَسَاتٌ مِنْ كُتُب</h2>
-      <p class="text-slate-400 font-bold text-sm mt-1">أَرْبَعُ قِصَصٍ أَصِيلَةٍ مَنْقُولَةٍ حَرْفِيًّا مِنْ مَصَادِرِهَا</p>
+      <h2 class="text-3xl md:text-4xl font-black text-slate-800">مَقَالَاتٌ مِنْ كُتُب</h2>
+      <p class="text-slate-400 font-bold text-sm mt-1">أَرْبَعُ مَقَالَاتٍ قَصِيرَةٍ مَنْقُولَةٍ حَرْفِيًّا مِنْ كُتُبِ كُتَّابِهَا</p>
     </div>
   </div>
 
@@ -144,16 +144,16 @@
       value:'تَرْتِيبُ الْأَوْلَوِيَّاتِ وَتَقْدِيمُ الْأَهَمّ',
       href:'lesson2.html?s=dawn', c:'writing.html?s=c-dawn', cg:'الْمُقَارَنَة', i:'writing.html?s=imla2', ig:'التَّنْوِينُ وَالنُّون', color:'#0f8194', btn:'btn-teal',
       cover:'gradient:#0f8194,#38bdf8', ic:'🌅' },
-    { n:3, title:'الْعَجُوزُ الَّتِي حَفِظَتِ الدَّرْس', emoji:'🔁',
-      author:'الْحَثُّ عَلَى حِفْظِ الْعِلْمِ — ابْنُ الْجَوْزِيّ',
-      value:'التَّكْرَارُ يُثَبِّتُ الْعِلْم',
-      href:'lesson2.html?s=m3', c:'writing.html?s=c-m3', cg:'قِصَّةٌ لَهَا دَرْس', i:'writing.html?s=imla3', ig:'رَسْمُ تَنْوِينِ النَّصْب', color:'#b45309', btn:'btn-teal',
-      cover:'gradient:#92400e,#f59e0b', ic:'🔁' },
-    { n:4, title:'لَا تُكَلِّمْنِي!', emoji:'✊',
-      author:'الْجَامِعُ لِأَخْلَاقِ الرَّاوِي — الْخَطِيبُ الْبَغْدَادِيّ',
-      value:'الْحِرْصُ عَلَى الْعِلْم',
-      href:'lesson2.html?s=m4', c:'writing.html?s=c-m4', cg:'وَصْفُ لَحْظَة', i:'writing.html?s=imla4', ig:'التَّاءُ الْمَرْبُوطَةُ وَالْمَفْتُوحَة', color:'#047857', btn:'btn-teal',
-      cover:'gradient:#065f46,#34d399', ic:'✊' }
+    { n:3, title:'سَاعَاتٌ ذَهَبَتْ وَلَنْ تَعُود', emoji:'⏳',
+      author:'رَقَائِقُ الْقُرْآن — إِبْرَاهِيم السَّكْرَان',
+      value:'الْوَقْتُ عُمُرٌ لَا يَعُود',
+      href:'lesson2.html?s=saat', i:'writing.html?s=imla3', ig:'رَسْمُ تَنْوِينِ النَّصْب', color:'#b45309', btn:'btn-teal',
+      cover:'gradient:#92400e,#f59e0b', ic:'⏳' },
+    { n:4, title:'الشَّابُّ الَّذِي أَطْرَق', emoji:'🤲',
+      author:'الطَّرِيقُ إِلَى الْقُرْآن — إِبْرَاهِيم السَّكْرَان',
+      value:'بِرُّ الْوَالِدَيْن وَأَثَرُ الْقُرْآن',
+      href:'lesson2.html?s=murahiq', i:'writing.html?s=imla4', ig:'التَّاءُ الْمَرْبُوطَةُ وَالْمَفْتُوحَة', color:'#047857', btn:'btn-teal',
+      cover:'gradient:#065f46,#34d399', ic:'🤲' }
   ];
   var LESSONSM=[
     { n:1, title:'بِنْتُ الْكَرِيم', emoji:'🥚',
@@ -198,7 +198,7 @@
   function readHero(){ try{ return localStorage.getItem('midad4-hero')||'boy'; }catch(e){ return 'boy'; } }
   function saveHero(v){ try{ localStorage.setItem('midad4-hero',v); }catch(e){} }
   var hero = readHero();
-  var track = (new URLSearchParams(location.search).get('track')) || (function(){try{return localStorage.getItem('midad4-track')}catch(e){return null}})() || 'main';
+  var track = 'main'; try{localStorage.setItem('midad4-track','main')}catch(e){}
 
   function paintHero(){
     [].forEach.call(document.querySelectorAll('[data-hero]'), function(b){
